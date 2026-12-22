@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/follows/{creatorId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    // Alert documents must be published by a trusted server/Admin SDK.
+    match /alerts/{alertId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <title>TikTok Star Alert</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><div><b>STAR ALERT</b><small>Creator updates in one place</small></div></div>
+      <span id="connection" class="status">Firebase not connected</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">YOUR CREATOR RADAR</div>
+      <h1>Never miss a<br><span>star moment.</span></h1>
+      <p>Follow creator usernames and view updates shared through an authorized notification source.</p>
+    </section>
+
+    <section class="panel auth-panel">
+      <div class="section-heading"><div><h2>Your account</h2><p>Sign in to sync your followed creators.</p></div></div>
+      <div class="auth-grid">
+        <input id="email" type="email" placeholder="Email address" autocomplete="email">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+        <button id="signup" class="button secondary">Create account</button>
+        <button id="login" class="button">Sign in</button>
+        <button id="logout" class="button ghost" hidden>Sign out</button>
+      </div>
+      <p id="auth-message" class="message">Add your Firebase web config in <code>firebase-config.js</code>.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><h2>Follow a TikToker</h2><p>Enter their public username, without the @ if you prefer.</p></div></div>
+      <form id="follow-form" class="follow-form">
+        <span class="at">@</span>
+        <input id="username" maxlength="40" placeholder="creator_username" autocomplete="off" required>
+        <button class="button" type="submit">Add creator</button>
+      </form>
+      <div id="follow-list" class="creator-list"><div class="empty">Sign in to save your creator list.</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><h2>Latest alerts</h2><p>Live, video and photo updates.</p></div><span class="live-dot"></span></div>
+      <div id="alerts" class="alert-list"><div class="empty">No alerts yet. Alerts appear when an authorized source publishes them.</div></div>
+    </section>
+
+    <footer>Unofficial fan utility · Not affiliated with TikTok · TikTok activity alerts require an approved or creator-authorized data source.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
